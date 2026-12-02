@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
       - name: tests
-        run: node --test test/
+        run: node --test test/*.test.mjs
       - name: verify the chain and sign
         id: run
         env:

@@ -6,7 +6,7 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/*.test.mjs",
     "witness": "node src/witness.mjs",
     "check": "node src/witness.mjs --dry-run"
   },
