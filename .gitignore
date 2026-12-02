@@ -1,0 +1,4 @@
+node_modules/
+*.pem.key
+/witness-ed25519.pub.pem
+/tmp/

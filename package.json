@@ -1,0 +1,14 @@
+{
+  "name": "career-chain-witness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent daily verifier of the CareerCity chain, from its public data, signed with Ed25519",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/",
+    "witness": "node src/witness.mjs",
+    "check": "node src/witness.mjs --dry-run"
+  },
+  "license": "MIT"
+}

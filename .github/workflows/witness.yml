@@ -1,0 +1,44 @@
+name: witness
+# once a day (04:17 Thailand time) + by hand. One commit per day, only when something changed.
+on:
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: witness
+  cancel-in-progress: false
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: tests
+        run: node --test test/
+      - name: verify the chain and sign
+        id: run
+        env:
+          WITNESS_ED25519_KEY: ${{ secrets.WITNESS_ED25519_KEY }}
+        run: |
+          set +e
+          node src/witness.mjs --base https://blockchain.gta-career.com --server cc01
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: commit the attestation
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add attestations state
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "attestation $(date -u +%F) run ${GITHUB_RUN_ID}"
+          git push
+      - name: fail on DIVERGED
+        if: steps.run.outputs.code != '0'
+        run: |
+          echo "::error::the witness did not get MATCH (exit ${{ steps.run.outputs.code }}) - see the attestation"
+          exit 1
