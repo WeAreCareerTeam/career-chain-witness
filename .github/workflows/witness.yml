@@ -26,7 +26,7 @@ jobs:
           WITNESS_ED25519_KEY: ${{ secrets.WITNESS_ED25519_KEY }}
         run: |
           set +e
-          node src/witness.mjs --base https://blockchain.gta-career.com --server cc01
+          node src/witness.mjs --base https://blockchain.gta-career.com --server cc01 --pace-ms 600
           echo "code=$?" >> "$GITHUB_OUTPUT"
       - name: commit the attestation
         if: always()
