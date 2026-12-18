@@ -1,0 +1,35 @@
+[
+ {
+  "attestation": {
+   "v": "career-chain-witness/1",
+   "server": "cc01",
+   "from": 560761,
+   "to": 573307,
+   "hash": "6939588fb2d8d971e8c52e7c1b7ea9ccc0df301547e118b6c6e4ae4df4a2fb69",
+   "merkleRoot": "46fca88f78039417eaa1982f620ce8ffd58ab5dd0e08d5d5205bc3717d5fdaad",
+   "blocks": 12547,
+   "txs": 38867,
+   "prev": "3cf5cdc391f69957b2411c1ee190dcd66efc1a9e2beb1e884b5a0127aff8b731",
+   "verdict": "MATCH",
+   "errors": [],
+   "anchors": {
+    "checked": 25,
+    "bitcoin": 22
+   },
+   "at": 1797554280,
+   "run": "50193976966"
+  },
+  "canonical": "{\"v\":\"career-chain-witness/1\",\"server\":\"cc01\",\"from\":560761,\"to\":573307,\"hash\":\"6939588fb2d8d971e8c52e7c1b7ea9ccc0df301547e118b6c6e4ae4df4a2fb69\",\"merkleRoot\":\"46fca88f78039417eaa1982f620ce8ffd58ab5dd0e08d5d5205bc3717d5fdaad\",\"blocks\":12547,\"txs\":38867,\"prev\":\"3cf5cdc391f69957b2411c1ee190dcd66efc1a9e2beb1e884b5a0127aff8b731\",\"verdict\":\"MATCH\",\"errors\":[],\"anchors\":{\"checked\":25,\"bitcoin\":22},\"at\":1797554280,\"run\":\"50193976966\"}",
+  "sha256": "bac74a888c129b38b4413879a74ad43484b9103a02657f8ac6ee235c2dca7c06",
+  "sig": "nBCK0vpwR8Rmb2E/ztBBJqpfLyFWQCpQIYR6NtzwkcVcnKHIw0BvGzWaY1cb2ch4wyAjRRL9z+2Jbr+VOQALAw==",
+  "keyId": "05e7f8c67643e85a",
+  "nodeCounterSig": "jqN4ZobxdNce5r+kotxxevU3IDtxi828BnYLpwgH3jxRD3d2z7rVwhFRZBu5cLlQA598kcZjgjH0AvUOoTfjBg==",
+  "nodeKeyId": "482a452317a93114",
+  "nodeView": {
+   "verdict": "MATCH",
+   "height": 573307,
+   "hash": "6939588fb2d8d971e8c52e7c1b7ea9ccc0df301547e118b6c6e4ae4df4a2fb69",
+   "tip": 573307
+  }
+ }
+]
